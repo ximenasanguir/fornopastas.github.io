@@ -1,0 +1,248 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Forno Italian Food</title>
+
+<style>
+
+body{
+margin:0;
+font-family: Arial, Helvetica, sans-serif;
+background:#f2f2f2;
+}
+
+.container{
+display:flex;
+height:100vh;
+}
+
+/* LADO IZQUIERDO */
+
+.left{
+width:50%;
+background:#ffffff;
+display:flex;
+flex-direction:column;
+align-items:center;
+justify-content:flex-start;
+padding-top:30px;
+}
+
+.logo{
+text-align:center;
+margin-bottom:20px;
+}
+
+.logo h1{
+margin:0;
+font-size:50px;
+color:#a70e0ec5;
+font-family: Impact, Haettenschweiler, 'Arial Narrow Bold', sans-serif;
+}
+
+.logo p{
+margin:0;
+font-size:12px;
+color:#777;
+}
+
+.pasta-img{
+width:80%;
+border-radius:8px;
+box-shadow:0px 4px 10px rgba(0,0,0,0.2);
+}
+
+/* LADO DERECHO */
+
+.right{
+width:50%;
+background:#eaeaea;
+display:flex;
+justify-content:center;
+align-items:center;
+}
+
+.form-box{
+background:#f7f7f7;
+padding:30px;
+border-radius:12px;
+width:500px;
+text-align:center;
+}
+
+.form-box h2{
+font-family: cursive;
+color:#8a3a3a;
+margin-bottom:10px;
+}
+
+.subtitle{
+color:#6b2d2d;
+font-weight:bold;
+margin-bottom:10px;
+}
+
+/* IMAGENES DE PASTA */
+
+.pasta-options{
+display:flex;
+justify-content:space-between;
+margin-bottom:10px;
+}
+
+.pasta-options img{
+width:90px;
+height:90px;
+object-fit:cover;
+border-radius:5px;
+}
+
+/* TEXTO PRECIO */
+
+.price{
+color:#7a2c2c;
+font-size: 35px;
+font-weight:bold;
+margin:10px 0;
+font-family: Impact, Haettenschweiler, 'Arial Narrow Bold', sans-serif;
+}
+
+/* FORMULARIO */
+
+label{
+display:block;
+margin-top:10px;
+font-weight:bold;
+color:#6b2d2d;
+}
+
+input, select{
+width:100%;
+padding:6px;
+margin-top:5px;
+border-radius:4px;
+border:1px solid #ccc;
+}
+
+button{
+margin-top:15px;
+padding:8px;
+width:100%;
+background:#8a3a3a;
+color:white;
+border:none;
+border-radius:5px;
+cursor:pointer;
+}
+
+button:hover{
+background:#6e2e2e;
+}
+
+</style>
+
+</head>
+
+<body>
+
+<div class="container">
+
+<!-- LADO IZQUIERDO -->
+
+<div class="left">
+
+<div class="logo">
+<h1>FORNO
+</h1>
+<p>Italian Food</p>
+</div>
+
+<img class="pasta-img"
+src="https://images.unsplash.com/photo-1621996346565-e3dbc646d9a9">
+
+</div>
+
+<!-- LADO DERECHO -->
+
+<div class="right">
+
+<div class="form-box">
+
+<h2>Realiza tu pedido</h2>
+
+<div class="subtitle">Selecciona la pasta</div>
+
+<div class="pasta-options">
+
+<img src="https://static01.nyt.com/images/2021/08/10/dining/as-tomato-butter-pasta/merlin_192901398_930895d7-0ff3-4422-b8e4-41cde49d7937-mediumSquareAt3X.jpg">
+<img src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcRkod-Gv2pkNwOeS2KwQ3CCt2Z-S8aQNkLjMg&s">
+<img src="https://productoschata.com/wp-content/uploads/2025/04/receta-facil-taco-pasta-al-pastor.jpg">
+
+</div>
+
+<div class="price">
+Todas las pastas a $185.00
+</div>
+
+<form>
+
+<select>
+<option>Alfredo</option>
+<option>Pesto</option>
+<option>Putanesca</option>
+<option>Ravioles</option>
+<option>Tortellini</option>
+<option>Espaguetis</option>
+<option>Macarrones</option>
+<option>Lasaña</option>
+</select>
+
+<label>Nombre</label>
+<input type="text" placeholder="Nombre">
+
+<label>Dirección</label>
+<input type="text" placeholder="Dirección">
+
+<label>Teléfono</label>
+<input type="text" placeholder="Teléfono">
+
+<button>Enviar Pedido</button>
+
+</form>
+
+</div>
+
+</div>
+
+</div>
+
+<script>
+
+const scriptURL = "https://script.google.com/macros/s/AKfycbyGdKJuHoayUgXRgIy-XCIgiCDaZsX9i7Ej0-7CTxm6shw9tCM5hB7ACi57VnfkXRTmdQ/exec";
+
+const form = document.querySelector("form");
+
+form.addEventListener("submit", e => {
+
+e.preventDefault();
+
+fetch(scriptURL, {
+method: "POST",
+body: JSON.stringify({
+platillo: form.querySelector("select").value,
+nombre: form.querySelectorAll("input")[0].value,
+direccion: form.querySelectorAll("input")[1].value,
+telefono: form.querySelectorAll("input")[2].value
+})
+
+})
+.then(response => alert("Pedido enviado ✔️"))
+.catch(error => alert("Error al enviar ❌"));
+
+});
+
+</script>
+</body>
+</html>
